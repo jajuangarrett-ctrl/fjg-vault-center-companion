@@ -1,0 +1,187 @@
+.fjg-vcca-panel {
+  display: grid;
+  align-content: start;
+  gap: .65rem;
+  padding: .75rem;
+  min-width: 0;
+}
+.fjg-vcca-panel h3 { font-size: 1.05rem; margin: 0; }
+.fjg-vcca-panel small { display: block; color: var(--text-muted); overflow-wrap: anywhere; font-size: .79rem; }
+.fjg-vcca-target, .fjg-vcca-browser {
+  display: grid;
+  gap: .4rem;
+  padding: .65rem;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  min-width: 0;
+}
+.fjg-vcca-target strong, .fjg-vcca-browser strong { overflow-wrap: anywhere; }
+.fjg-vcca-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem; }
+.fjg-vcca-panel button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .35rem;
+  padding: .35rem .45rem;
+  min-width: 0;
+  min-height: 36px;
+  height: auto;
+  border-radius: 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+  text-align: left;
+  font-size: var(--font-ui-small);
+}
+.fjg-vcca-panel button:disabled { opacity: .5; }
+.fjg-vcca-panel button[aria-current="true"] {
+  color: var(--text-accent);
+  outline: 1px solid var(--interactive-accent);
+}
+.fjg-vcca-panel button span:first-child { display: inline-flex; flex: 0 0 auto; }
+.fjg-vcca-panel button svg { width: 14px; height: 14px; }
+.fjg-vcca-more summary { cursor: pointer; margin-bottom: .3rem; color: var(--text-muted); }
+.fjg-vcca-history { display: flex; flex-wrap: wrap; gap: .3rem; }
+.fjg-vcca-browser-heading { display: flex; align-items: center; justify-content: space-between; gap: .4rem; }
+.fjg-vcca-rows { display: grid; gap: .25rem; min-width: 0; }
+.is-mobile .fjg-vcca-panel button { min-height: 44px; }
+.is-mobile .fjg-vcca-modal .fjg-vcca-panel { padding: .25rem; }
+
+.fjg-vcca-search-input { width: 100%; }
+.fjg-vcca-search-results { padding: 0; max-height: min(52vh, 28rem); overflow: auto; }
+.fjg-vcca-search-results button { align-items: flex-start; }
+
+/* Modal remains native to Obsidian: no persistent toolbar or sidebar on mobile. */
+.modal-container:has(.fjg-vcca-quick-sheet) { align-items: flex-end; justify-content: flex-end; }
+.modal.fjg-vcca-quick-sheet {
+  --vcca-sheet-text: #f3f5ff;
+  --vcca-sheet-muted: #c2cde7;
+  width: min(100%, 29rem);
+  max-width: 100%;
+  max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 12px);
+  margin: 0;
+  padding: 15px 14px max(12px, env(safe-area-inset-bottom, 0px));
+  padding-inline-end: max(14px, env(safe-area-inset-right, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #384568;
+  border-radius: 20px 20px 0 0;
+  background: #1c2540;
+  color: var(--vcca-sheet-text);
+}
+.modal.fjg-vcca-quick-sheet::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 4px;
+  border-radius: 999px;
+  margin: 0 auto 9px;
+  background: #a6b1cd;
+}
+.fjg-vcca-quick-sheet .modal-title { color: var(--vcca-sheet-text); text-align: left; margin-bottom: 8px; padding-inline-end: 44px; }
+.fjg-vcca-quick-sheet :is(.modal-close-button, .modal-header-button) { display: none; }
+.fjg-vcca-sheet-panel, .fjg-vcca-sheet-actions { display: grid; gap: 5px; min-width: 0; }
+.fjg-vcca-sheet-context { display: grid; gap: 2px; margin-bottom: 5px; overflow-wrap: anywhere; }
+.fjg-vcca-sheet-panel small { display: block; color: var(--vcca-sheet-muted); }
+.fjg-vcca-quick-sheet button.fjg-vcca-sheet-action {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  gap: 10px;
+  padding: 5px 12px;
+  border: 1px solid #556383;
+  border-radius: 9px;
+  background: #26314e;
+  color: var(--vcca-sheet-text);
+  text-align: left;
+  white-space: normal;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+.fjg-vcca-quick-sheet button.fjg-vcca-sheet-action:hover:not(:disabled),
+.fjg-vcca-quick-sheet button.fjg-vcca-sheet-action:focus-visible { background: #39486d; }
+.fjg-vcca-sheet-action > span:first-child { display: inline-flex; flex: none; }
+.fjg-vcca-sheet-caption { display: grid; gap: 2px; }
+.fjg-vcca-sheet-action:disabled { opacity: .68; }
+.modal-container:has(.fjg-vcca-quick-sheet) > .modal-bg { opacity: .35 !important; }
+
+.fjg-vcca-quick-sheet button.fjg-vcca-sheet-close {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: max(8px, env(safe-area-inset-right, 0px));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--vcca-sheet-text);
+  box-shadow: none;
+}
+.fjg-vcca-quick-sheet button.fjg-vcca-sheet-close:hover,
+.fjg-vcca-quick-sheet button.fjg-vcca-sheet-close:focus-visible { background: #39486d; }
+/* Obsidian's mobile modal supplies extra header/content padding. Keep this
+   particular sheet compact while leaving other dialogs untouched. */
+.fjg-vcca-quick-sheet .modal-header {
+  min-height: 42px;
+  margin: 0 0 4px;
+  padding: 0;
+  align-items: center;
+  justify-content: flex-start;
+}
+.fjg-vcca-quick-sheet .modal-title { margin: 0; }
+.fjg-vcca-quick-sheet .modal-content { position: static; display: block; padding: 0; overflow: visible; }
+.fjg-vcca-quick-sheet button.fjg-vcca-sheet-close { inset-block-start: 20px; }
+
+.fjg-vcca-home-bar, .fjg-vcca-panel-body {
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+}
+.fjg-vcca-home-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: .4rem 0;
+  background: var(--background-secondary);
+}
+.fjg-vcca-home-bar button { width: 100%; }
+.fjg-vcca-quick-sheet button.fjg-vcca-sheet-home {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #344365;
+}
+.fjg-vcca-search-home {
+  min-height: 36px;
+  margin-bottom: .6rem;
+}
+.is-mobile .fjg-vcca-search-home { min-height: 44px; }
+
+/* Same compact shortcut toolbar is always mounted, independent of the selected page. */
+.fjg-vcca-global-shortcuts {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; min-width:0;
+}
+.fjg-vcca-panel .fjg-vcca-global-shortcuts button,
+.fjg-vcca-sheet-persistent .fjg-vcca-global-shortcuts button {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  min-height:44px; height:auto; min-width:0; padding:4px 2px; text-align:center; line-height:1.1;
+  background:var(--background-primary); color:var(--text-normal);
+  border:1px solid var(--background-modifier-border); border-radius:8px; box-shadow:none;
+}
+.fjg-vcca-global-shortcuts button span:last-child { font-size:11px; overflow-wrap:anywhere; }
+.fjg-vcca-global-shortcuts button svg {width:18px!important;height:18px!important;}
+.fjg-vcca-sheet-persistent {
+  position:sticky; top:0; z-index:3; background:var(--background-primary);
+  display:grid; gap:5px; padding:4px 0; min-width:0;
+}
+.fjg-vcca-sheet-persistent .fjg-vcca-sheet-home {position:static;width:100%;display:flex;align-items:center;gap:7px;}
+.fjg-vcca-sheet-persistent .fjg-vcca-global-shortcuts {grid-template-columns:repeat(4,minmax(0,1fr));}
+.fjg-vcca-sheet-persistent .fjg-vcca-global-shortcuts button { color:#f5f7ff;background:#273650;border-color:#56627b; }
+.fjg-vcca-sheet-persistent .fjg-vcca-global-shortcuts button:hover {background:#344365;}
+.fjg-vcca-panel .fjg-vcca-global-home {min-height:44px;}
