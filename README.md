@@ -17,3 +17,10 @@ Version 0.1.8 follows your active VCC preview or ordinary Obsidian note. Pin a f
 
 ## Source and releases
 The source, tests, and build configuration are maintained in the [Vault Control Center repository](https://github.com/jajuangarrett-ctrl/vault-control-center/tree/main/companion). This repository contains only the built Companion plugin files and release metadata for BRAT. Version 0.1.4 corresponds to Vault Control Center v0.3.74, commit a5257d1.
+
+## 0.1.9 — Compact Quick Actions
+
+- Smaller, readable labels; shortcuts can collapse, with automatic compact mode on short sidebars.
+- Flexible independently scrolling folder rows; collapsible folder and note action sections.
+- New note · active uses the active note or selected VCC folder; New note here uses the browsed/pinned folder. Exact paths in accessible labels and tooltips.
+- Compatible with VCC 0.3.83; no dashboard update required.
