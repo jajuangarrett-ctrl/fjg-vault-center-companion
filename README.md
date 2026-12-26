@@ -13,7 +13,7 @@ Updates install to the same plugin ID and preserve settings. The app is compatib
 
 ## Reading-first folder browser
 
-Version 0.1.8 follows your active VCC preview or ordinary Obsidian note. Pin a folder for independent browsing; unpin to follow the current note again. The folder browser supports Up, Back, Forward, a folder filter and current-file highlighting. Global shortcuts stay mounted; collapse them optionally. VCC 0.3.83 leaves the preview full width and opens this sidebar from Quick Actions.
+Version 0.1.8 follows your active VCC preview or ordinary Obsidian note. Pin a folder for independent browsing; unpin to follow the current note again. The folder browser supports Up, Back, Forward, a folder filter and current-file highlighting. Global shortcuts stay mounted. In 0.1.10, shortcuts (including Quick Capture), the entire folder browser, folder actions and current-note actions collapse independently; the Home button remains accessible. The folder browser continues following the active note even when hidden. VCC 0.3.83 leaves the preview full width and opens this sidebar from Quick Actions.
 
 ## Source and releases
 The source, tests, and build configuration are maintained in the [Vault Control Center repository](https://github.com/jajuangarrett-ctrl/vault-control-center/tree/main/companion). This repository contains only the built Companion plugin files and release metadata for BRAT. Version 0.1.4 corresponds to Vault Control Center v0.3.74, commit a5257d1.
