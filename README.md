@@ -1,26 +1,31 @@
-# FJG Vault Center Companion
+## Reading-first sidebar (0.1.13)
 
-The standalone BRAT distribution of **Vault Center Quick Actions**. The plugin ID remains `fjg-vault-center-companion`; existing manual installations can be updated in place.
+Expanded action sections stay grouped without large blank gaps. Section visibility survives switching shortcuts and remounting the sidebar during the session; current-note actions remain in place even without a selection, with a clear empty state. Removed container-level hover bubbles without removing accessible control labels.
 
-## Install or update with BRAT
+Quick Actions follows the current VCC preview or ordinary Obsidian note, including across folders. The folder list is visible by default and expands into remaining sidebar space with independent scrolling; the compact labeled shortcut grid remains available above it (shortcuts start collapsed at every sidebar size; Show shortcuts restores all labels). Shortcuts (including Quick Capture), the folder browser, folder actions, and current-note actions collapse independently. Home remains accessible even when shortcuts are collapsed. Only the file browser starts expanded; shortcuts, folder and current-note actions start collapsed and can be expanded independently. The folder browser retains its browse/filter state when collapsed, and follows the active note even while hidden. The global **New note · active** uses the active note/selected VCC folder (or vault root); **New note here** uses the browsed folder, including when pinned; both expose their exact target path. Follow active note and Pin folder distinguish automatic context from independent browsing. Filter, Up, Back and Forward browse without opening a note or changing the dashboard. On mobile, the folder toolbar is one row with the folder name, parent button, Folder controls menu and hide/show files button. Full path, follow/pin and Back/Forward are folded into Folder controls, leaving file space front and center. Folder and current-note actions remain available below the list. All global shortcuts remain mounted, with an optional compact collapse. VCC 0.3.83 opens the persistent sidebar and preserves reading width and dashboard/homepage history when picking files. The explicit Reveal in Vault Center action is still available for the legacy split browser.
 
-1. Install and enable [BRAT](https://github.com/TfTHacker/obsidian42-brat) in Obsidian Community plugins.
-2. In BRAT settings, choose Add beta plugin and enter `jajuangarrett-ctrl/fjg-vault-center-companion`. Choose Latest version.
-3. Enable FJG Vault Center Companion in Community plugins. Also install or update [Vault Control Center](https://github.com/jajuangarrett-ctrl/vault-control-center) through BRAT (0.3.83 or newer for reading-first navigation).
-4. Open the Vault Center Quick Actions sidebar or the Quick Actions menu.
+# FJG Vault Center Companion (0.1.7)
 
-Updates install to the same plugin ID and preserve settings. The app is compatible with mobile. Optional Omnisearch, Folder Navigator, Agenda Capture and Objective Manager shortcuts use their respective installed plugins.
+Optional Obsidian community plugin. Requires **Vault Control Center 0.3.58 or newer** for the in-dashboard button (the standalone sidebar works with 0.3.55+). Objective Manager is only required for Quick Capture. **Vault Control Center Home** requires Vault Control Center 0.3.72 or newer.
 
-## Reading-first folder browser
+- **Vault Control Center Home** stays at the top of the sidebar and is available in the Quick Actions menu and companion Omnisearch. It returns to the dashboard Home instead of restoring the last view.
+- Desktop and mobile: choose **Vault Center Quick Actions** in Obsidian’s left sidebar view selector (alongside Files and File Focus Duo). The ribbon icon and **FJG Vault Center Companion: Open quick actions** command reveal this same persistent view. It remains registered when you open notes or switch tabs.
+- Mac and mobile: choose **Quick Actions** in the dashboard header or the compact reading controls. The menu has Browse This Folder, Omnisearch, Agenda Center, Copy Path, and Quick Capture. This optional sheet is separate from the persistent sidebar view.
+- Anywhere: use **FJG Vault Center Companion: Open Vault Quick Actions menu**. The persistent shortcut toolbar works from any tab. Vault Control Center 0.3.74 or later is required for global shortcut routing. Search and Omnisearch use the dashboard; New note uses the last dashboard folder or vault root, never an unrelated editor. Recent and Bookmarks open the dashboard views. Folder Navigator opens at vault root and routes file picks to Vault Control Center. With Vault Control Center 0.3.76+, the left pane follows the selected file’s exact containing folder, expands its top-level file list, and highlights the selected file.
+- The menu shows the exact file or folder selected in the invoking Vault Control Center tab; the Mac sidebar continues to follow the last-focused dashboard. Neither uses an unrelated editor tab. **Copy Path** copies the selected vault-relative file or folder path, not a link.
+- **Browse folder** shows siblings; folders also navigate Vault Control Center’s Documents view. **Up**, **Back**, and **Forward** work within the companion’s open folder list. Clicking a file opens it inside the same Vault Control Center preview.
+- **Reveal in Vault Center** selects the enclosing folder in Vault Control Center’s Documents view and leaves the preview mounted. On a narrow screen the preview may still cover the Documents view; use Browse folder to see the files without closing it.
+- **Reveal in Finder** (Mac) opens the selected local folder in Finder, or shows the selected file in its enclosing Finder folder. It sits beside Copy Path in the sidebar and in the desktop Quick Actions sheet. On other desktop systems the label is Reveal in File Manager. The button is omitted on mobile, where Finder is not available.
+- **Copy link** copies a vault-relative link to the exact file; folders copy their path. **More paths** has item, parent, and (on desktop) full path actions.
+- **Quick Capture** opens Objective Manager’s existing capture form. Choose the destination in that form; the companion does not pre-link the selection, create a task, or share any data.
 
-Version 0.1.8 follows your active VCC preview or ordinary Obsidian note. Pin a folder for independent browsing; unpin to follow the current note again. The folder browser supports Up, Back, Forward, a folder filter and current-file highlighting. Global shortcuts stay mounted. In 0.1.10, shortcuts (including Quick Capture), the entire folder browser, folder actions and current-note actions collapse independently; the Home button remains accessible. The folder browser continues following the active note even when hidden. In 0.1.11, only the file browser starts expanded at every sidebar size. Home and the Show shortcuts control remain at the top; the other action sections start collapsed. In 0.1.12, mobile folder navigation is a single row (parent folder, Folder controls, hide/show files). The path, follow/pin, and back/forward controls appear on demand under the ellipsis. Desktop layout is unchanged. VCC 0.3.83 leaves the preview full width and opens this sidebar from Quick Actions.
+Install or update the companion using BRAT: add `jajuangarrett-ctrl/fjg-vault-center-companion` and choose Latest. The existing plugin ID is unchanged, so BRAT updates the existing install in place. Update Vault Control Center separately. On a synced device, both community plugins must be installed and enabled there. The ZIP on the Vault Control Center release remains a fallback. For maintainers: after testing and committing a new Companion version, run `scripts/publish-companion-brat.sh` with an authenticated GitHub CLI. This publishes the dedicated BRAT release without overwriting existing versions.
 
-## Source and releases
-The source, tests, and build configuration are maintained in the [Vault Control Center repository](https://github.com/jajuangarrett-ctrl/vault-control-center/tree/main/companion). This repository contains only the built Companion plugin files and release metadata for BRAT. Version 0.1.4 corresponds to Vault Control Center v0.3.74, commit a5257d1.
+### Shortcuts
 
-## 0.1.9 — Compact Quick Actions
+- **Omnisearch** uses the enabled Omnisearch plugin's local index and opens selected results in the originating Vault Control Center preview.
+- **Browse This Folder** uses FJG Note Navigator Toolbar **0.1.38 or newer**. Starts in the dashboard's selected folder and opens picked files in its preview.
+- **Agenda Center** uses the existing Agenda Capture open command. It does not publish the agenda or capture an item.
+- If an optional dependency is disabled, its button is shown disabled.
 
-- Smaller, readable labels; shortcuts can collapse, with automatic compact mode on short sidebars.
-- Flexible independently scrolling folder rows; collapsible folder and note action sections.
-- New note · active uses the active note or selected VCC folder; New note here uses the browsed/pinned folder. Exact paths in accessible labels and tooltips.
-- Compatible with VCC 0.3.83; no dashboard update required.
+Build from the Vault Control Center checkout with `npm run build:companion`. The bridge is versioned in `src/companion-contract.ts`. The companion never calls the core file explorer or File Focus, and Reveal in Finder uses only the selected local file or folder through the desktop operating system.
