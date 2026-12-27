@@ -1,3 +1,7 @@
+## 0.1.14 – Mobile filename layout
+
+Long file and folder names now wrap within their own dynamically sized rows. Short names retain compact touch targets.
+
 ## Reading-first sidebar (0.1.13)
 
 Expanded action sections stay grouped without large blank gaps. Section visibility survives switching shortcuts and remounting the sidebar during the session; current-note actions remain in place even without a selection, with a clear empty state. Removed container-level hover bubbles without removing accessible control labels.
