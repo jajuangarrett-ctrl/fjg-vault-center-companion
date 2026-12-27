@@ -1,12 +1,12 @@
-## 0.1.15 – Two-row mobile action pages
+## Reading-first sidebar (0.1.16)
 
-All three mobile action groups use matching compact cards and snap-scroll through two complete rows at a time.
+The Vault Control Center header and reading-view Quick Actions button, ribbon, and existing Quick Actions command now toggle the native sidebar. If another sidebar tab is selected, the first press reveals Quick Actions; the next press collapses the dock without detaching the view or clearing its state.
 
-## 0.1.14 – Mobile filename layout
+Mobile shortcuts, folder actions, and current-note actions use matching compact icon cards with a two-row viewport and scroll snapping. Expanded sections retain their full page rather than competing for a clipped footer.
 
-Long file and folder names now wrap within their own dynamically sized rows. Short names retain compact touch targets.
 
-## Reading-first sidebar (0.1.13)
+Mobile file rows now grow with wrapped filenames, even under fixed-height native button styles. Short single-line rows retain compact 44px touch targets.
+
 
 Expanded action sections stay grouped without large blank gaps. Section visibility survives switching shortcuts and remounting the sidebar during the session; current-note actions remain in place even without a selection, with a clear empty state. Removed container-level hover bubbles without removing accessible control labels.
 
@@ -17,7 +17,7 @@ Quick Actions follows the current VCC preview or ordinary Obsidian note, includi
 Optional Obsidian community plugin. Requires **Vault Control Center 0.3.58 or newer** for the in-dashboard button (the standalone sidebar works with 0.3.55+). Objective Manager is only required for Quick Capture. **Vault Control Center Home** requires Vault Control Center 0.3.72 or newer.
 
 - **Vault Control Center Home** stays at the top of the sidebar and is available in the Quick Actions menu and companion Omnisearch. It returns to the dashboard Home instead of restoring the last view.
-- Desktop and mobile: choose **Vault Center Quick Actions** in Obsidian’s left sidebar view selector (alongside Files and File Focus Duo). The ribbon icon and **FJG Vault Center Companion: Open quick actions** command reveal this same persistent view. It remains registered when you open notes or switch tabs.
+- Desktop and mobile: choose **Vault Center Quick Actions** in Obsidian’s left sidebar view selector (alongside Files and File Focus Duo). The ribbon icon and **FJG Vault Center Companion: Toggle Quick Actions** command toggle this same persistent view. It remains registered when you open notes or switch tabs.
 - Mac and mobile: choose **Quick Actions** in the dashboard header or the compact reading controls. The menu has Browse This Folder, Omnisearch, Agenda Center, Copy Path, and Quick Capture. This optional sheet is separate from the persistent sidebar view.
 - Anywhere: use **FJG Vault Center Companion: Open Vault Quick Actions menu**. The persistent shortcut toolbar works from any tab. Vault Control Center 0.3.74 or later is required for global shortcut routing. Search and Omnisearch use the dashboard; New note uses the last dashboard folder or vault root, never an unrelated editor. Recent and Bookmarks open the dashboard views. Folder Navigator opens at vault root and routes file picks to Vault Control Center. With Vault Control Center 0.3.76+, the left pane follows the selected file’s exact containing folder, expands its top-level file list, and highlights the selected file.
 - The menu shows the exact file or folder selected in the invoking Vault Control Center tab; the Mac sidebar continues to follow the last-focused dashboard. Neither uses an unrelated editor tab. **Copy Path** copies the selected vault-relative file or folder path, not a link.
