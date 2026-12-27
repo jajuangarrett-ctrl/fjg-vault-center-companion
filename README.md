@@ -1,3 +1,7 @@
+## 0.1.15 – Two-row mobile action pages
+
+All three mobile action groups use matching compact cards and snap-scroll through two complete rows at a time.
+
 ## 0.1.14 – Mobile filename layout
 
 Long file and folder names now wrap within their own dynamically sized rows. Short names retain compact touch targets.
