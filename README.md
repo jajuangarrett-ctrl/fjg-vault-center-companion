@@ -1,3 +1,7 @@
+## One-line folder toolbar (0.1.24)
+
+The current folder name replaces the Quick Actions heading. Home, shortcuts, parent, folder controls and show/hide files sit on one line. The folder controls button opens the full path, follow/pin and navigation history.
+
 ## Finder folder browsing (0.1.21)
 
 On desktop, **Browse This Folder** opens the sidebar’s browsed or pinned folder in Finder (the system file manager on other desktops). **Browse folder** under Current note actions opens the current note’s containing folder, even when the sidebar is pinned elsewhere. **Reveal in Finder** still selects the actual current file. Mobile retains in-app browsing.
